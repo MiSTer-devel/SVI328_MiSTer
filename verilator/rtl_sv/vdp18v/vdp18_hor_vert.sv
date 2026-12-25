@@ -159,11 +159,10 @@ module vdp18_hor_vert
                 cnt_hor_q <= cnt_hor_q + 1;
 
               // The vertical counter -----------------------------------------------
-              if (cnt_vert_q == last_line_s)
-                cnt_vert_q <= first_line_s;
-              else if (vert_inc_s)
-                // increment when horizontal counter is at trigger position
-                cnt_vert_q <= cnt_vert_q + 1;
+              if (vert_inc_s)
+                // increment when horizontal counter is at trigger position;
+                // the last line has its full length, too
+                cnt_vert_q <= (cnt_vert_q == last_line_s) ? first_line_s : cnt_vert_q + 1;
 
               // Horizontal sync ----------------------------------------------------
               if (cnt_hor_q == -64 - text_shift_s)
@@ -178,9 +177,11 @@ module vdp18_hor_vert
               // Vertical sync ------------------------------------------------------
               // SVI328_MiSTer 6ca3b9c ("Update vertical sync (#4)"): sync and
               // blank from last_line_s for both PAL and NTSC
-              if (cnt_vert_q == last_line_s - 3)
+              // The last three lines. It holds the pattern counter at 0
+              // (vdp18_pattern), so it has to last until the line counter wraps.
+              if (cnt_vert_q == last_line_s - 2)
                 vsync_n_o <= 1'b0;
-              else if (cnt_vert_q == last_line_s)
+              else if (cnt_vert_q == first_line_s)
                 vsync_n_o <= 1'b1;
 
               if (cnt_vert_q == last_line_s - 6)

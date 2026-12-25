@@ -163,7 +163,7 @@ module svi_console #(
     .rst_n(reset_n_s), .clk(clk_i), .clk_en(clk_en_1m79_p_s),
     .bdir(~ay_addr_we_n_s | ~ay_data_we_n_s),
     .bc1(~ay_addr_we_n_s | ~ay_data_rd_n_s),
-    .din(d_from_cpu_s), .sel(1'b0), .dout(ay_d_s),
+    .din(d_from_cpu_s), .sel(1'b1), .dout(ay_d_s),
     .sound(ay_sound), .A(), .B(), .C(), .sample(),
     .IOA_in({joy1_i[3:0], joy0_i[3:0]}), .IOA_out(),
     .IOB_in(8'hFF), .IOB_out(ay_latch_b));
